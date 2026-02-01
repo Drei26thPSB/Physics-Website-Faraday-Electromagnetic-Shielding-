@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electromagnetic Shielding and Faraday Cages</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">Electromagnetic Shielding</div>
+        <div class="brand-sub">Faraday Cages you can understand</div>
+      </div>
+
+      <nav class="nav">
+        <a href="#start">Start</a>
+        <a href="#visual">Visual</a>
+        <a href="#math">Math</a>
+        <a href="#apps">Real life</a>
+        <a href="#myths">Myths</a>
+        <a href="#try">Try it</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#future">Future</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section id="start" class="hero">
+        <h1>Why a Faraday cage works</h1>
+        <p class="lead">
+          Charges in a conductor can move. When an external electric field tries to push them,
+          they rearrange until the field inside is nearly zero.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Key idea</h3>
+            <ul>
+              <li>Conductors let charges move.</li>
+              <li>Charges move to cancel the inside field.</li>
+              <li>Result: sensitive electronics get protected.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>What you will do here</h3>
+            <ul>
+              <li>Click a diagram to switch “shield ON/OFF”.</li>
+              <li>Run 3 quick calculators (field, flux, mesh rule).</li>
+              <li>Do a short quiz for scoring.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+         A Faraday cage is an enclosure made of conductive material that blocks electric fields and electromagnetic waves. When an external electric field reaches the cage, electric charges in the metal rearrange along its surface and cancel the field inside. This keeps the interior protected, which is why Faraday cages are used in cars, microwave doors, and shielded rooms for electronics.
+        </div>
+      </section>
+
+      <section id="visual" class="section">
+        <h2>Physics made visual</h2>
+        <p>
+          Click the toggle. Watch what happens to electric field lines when a conductor surrounds a region.
+        </p>
+
+        <div class="grid2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Clickable field-line diagram</h3>
+                <div class="muted">Blue lines represent electric field direction.</div>
+              </div>
+
+              <div class="controls">
+                <button id="toggleShieldBtn" class="btn">Shield: OFF</button>
+                <button id="toggleLabelsBtn" class="btn btn-ghost">Labels: ON</button>
+              </div>
+            </div>
+
+            <div class="diagram-wrap" aria-label="Field line diagram">
+              <svg id="fieldSvg" viewBox="0 0 900 420" role="img">
+                <rect x="10" y="10" width="880" height="400" rx="18" class="svg-bg"></rect>
+
+                <!-- External field arrows (left to right) -->
+                <g id="externalField">
+                  <path class="arrow" d="M60 90 L260 90" />
+                  <path class="arrow" d="M60 150 L260 150" />
+                  <path class="arrow" d="M60 210 L260 210" />
+                  <path class="arrow" d="M60 270 L260 270" />
+                  <path class="arrow" d="M60 330 L260 330" />
+
+                  <path class="arrow" d="M640 90 L840 90" />
+                  <path class="arrow" d="M640 150 L840 150" />
+                  <path class="arrow" d="M640 210 L840 210" />
+                  <path class="arrow" d="M640 270 L840 270" />
+                  <path class="arrow" d="M640 330 L840 330" />
+                </g>
+
+                <!-- Region to be protected -->
+                <rect x="315" y="85" width="270" height="250" rx="26" id="protectedRegion" class="region"></rect>
+
+                <!-- Shield outline (conductor) -->
+                <rect x="295" y="65" width="310" height="290" rx="34" id="shield" class="shield hidden"></rect>
+
+                <!-- Inside field lines (should vanish with shield) -->
+                <g id="insideField">
+                  <path class="arrow inside" d="M340 120 L560 120" />
+                  <path class="arrow inside" d="M340 180 L560 180" />
+                  <path class="arrow inside" d="M340 240 L560 240" />
+                  <path class="arrow inside" d="M340 300 L560 300" />
+                </g>
+
+                <!-- Labels -->
+                <g id="labels">
+                  <text x="60" y="55" class="label">External E-field</text>
+                  <text x="320" y="55" class="label">Protected region</text>
+                  <text x="300" y="390" class="label">
+                    When shield is ON, charges on the conductor cancel the inside field.
+                  </text>
+
+                  <text x="615" y="55" class="label">Field continues outside</text>
+                </g>
+
+                <!-- Arrow heads via marker -->
+                <defs>
+                  <marker
+                    id="arrowHead"
+                    markerWidth="10"
+                    markerHeight="10"
+                    refX="8"
+                    refY="3"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L9,3 L0,6 Z" class="arrow-head" />
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+
+            <div class="callout">
+              A Faraday cage blocks electric fields and electromagnetic waves by using a conductive material with free electrons. When an external field or wave reaches the cage, the electrons move along the surface and create an opposing field that cancels the incoming one. This prevents electric fields and most electromagnetic waves from reaching the inside, keeping the interior electrically shielded.
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Embedded media</h3>
+            <p class="muted">
+            Faraday Cage
+            </p>
+
+            <div class="video">
+             <iframe width="560" height="315" src="https://www.youtube.com/embed/KD89iZ3eBTQ?si=vX0sOAJh2otdY0Fy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="video">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/q1eor6oIuUo?si=vHni30GTmjOBK-NI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="note">
+             Solving Example Video
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="math" class="section">
+        <h2>Show the math</h2>
+        <p>
+         Quick calculations regarding Gauss' Law and Electric Flux 
+        </p>
+
+        <div class="grid3">
+          <div class="calc card">
+            <h3>Calc 1: Electric field from a point charge</h3>
+            <div class="muted">E = kQ / r²</div>
+
+            <label>Charge Q (nC)</label>
+            <input id="qNc" type="number" value="25" />
+
+            <label>Distance r (cm)</label>
+            <input id="rCm" type="number" value="12" />
+
+            <button class="btn" id="calcEBtn">Compute E</button>
+            <div class="result" id="eOut">Result: —</div>
+
+            <div class="mini">
+              Uses k = 8.99×10⁹ N·m²/C². Converts nC→C and cm→m.
+            </div>
+          </div>
+
+          <div class="calc card">
+            <h3>Calc 2: Electric flux (Gauss’s law)</h3>
+            <div class="muted">Φ = Q<sub>enclosed</sub> / ε₀</div>
+
+            <label>Enclosed charge (nC)</label>
+            <input id="qEncNc" type="number" value="5" />
+
+            <button class="btn" id="calcFluxBtn">Compute Φ</button>
+            <div class="result" id="fluxOut">Result: —</div>
+
+            <div class="mini">
+              Key Faraday-cage idea: if a Gaussian surface is inside a conductor with no enclosed charge,
+              Q<sub>enclosed</sub> = 0, so flux is 0.
+            </div>
+          </div>
+
+          <div class="calc card">
+            <h3>Calc 3: Mesh rule of thumb (waves)</h3>
+            <div class="muted">Good shielding if hole size ≲ λ/20</div>
+
+            <label>Signal frequency (MHz)</label>
+            <input id="freqMHz" type="number" value="900" />
+
+            <button class="btn" id="calcMeshBtn">Compute</button>
+            <div class="result" id="meshOut">Result: —</div>
+
+            <div class="mini">
+              Uses c = 3.00×10⁸ m/s. Shows wavelength and suggested max hole size.
+            </div>
+          </div>
+        </div>
+
+      <section id="apps" class="section">
+        <h2>Real life, real impact</h2>
+        <p>Three places you see shielding every day.</p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>1) Phone and laptop protection</h3>
+            <ul>
+              <li>Metal frames and internal shields reduce interference.</li>
+              <li>Helps Wi-Fi, Bluetooth, GPS work without noise.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>2) Cars and airplanes</h3>
+            <ul>
+              <li>Metal body acts like a large Faraday cage.</li>
+              <li>Lightning current mostly stays on the outside skin.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>3) Hospitals and labs</h3>
+            <ul>
+              <li>Shielded rooms protect MRI and sensitive sensors.</li>
+              <li>Reduces electromagnetic “pollution” in measurements.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          Why it matters: less interference means fewer device errors, safer equipment, and cleaner signals.
+          That can reduce wasted power and reduce repeated repairs/replacements.
+        </div>
+
+      <section id="myths" class="section">
+        <h2>Myth vs reality</h2>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>Myth: “Any metal box blocks all signals.”</h3>
+            <p>
+              Reality: gaps and seams leak. Mesh works only if holes are small compared to the wavelength.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Myth: “A Faraday cage needs to be grounded.”</h3>
+            <p>
+              Reality: for many cases (static shielding), the charge redistribution still cancels the inside field.
+              Grounding can help in some situations, but it is not always required for the cage effect.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Myth: “Shielding stops magnetism.”</h3>
+            <p>
+              Reality: electric fields are easier to block with conductors.
+              Low-frequency magnetic fields can pass through many metals unless special materials are used.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Myth: “If my phone has no signal in a cage, it’s dangerous.”</h3>
+            <p>
+              Reality: it usually just means radio waves cannot reach it well. No “extra radiation” gets created.
+            </p>
+          </div>
+        </div>
+
+
+      <section id="try" class="section">
+        <h2>Try it yourself</h2>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>Mini demo (safe)</h3>
+            <ol>
+              <li>Put a phone (not charging) inside a metal container or wrap in aluminum foil.</li>
+              <li>Call the phone or try loading a page.</li>
+              <li>Compare results with and without the metal cover.</li>
+            </ol>
+            <div class="mini">
+              Tip: seams matter. Press foil tightly. Leave less gap.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Prediction prompt</h3>
+            <p>
+              Before you test, predict:
+            </p>
+            <ul>
+              <li>Will the phone lose signal completely?</li>
+              <li>Will Wi-Fi drop before cellular?</li>
+              <li>Does a small opening still let signals in?</li>
+            </ul>
+            <div class="mini">
+              Record your results. Use them in your presentation Q&A.
+            </div>
+          </div>
+        </div>
+
+
+      <section id="quiz" class="section">
+        <h2>Interactive quiz</h2>
+        <p>Answer and submit. You get a score and feedback.</p>
+
+        <form id="quizForm" class="quiz card">
+          <div class="q">
+            <div class="q-title">1) Inside a closed conductor in electrostatic equilibrium, the electric field is:</div>
+            <label><input type="radio" name="q1" value="a" /> Large and random</label>
+            <label><input type="radio" name="q1" value="b" /> Zero (or nearly zero)</label>
+            <label><input type="radio" name="q1" value="c" /> Always the same as outside</label>
+          </div>
+
+          <div class="q">
+            <div class="q-title">2) A Faraday cage blocks signals best when:</div>
+            <label><input type="radio" name="q2" value="a" /> It has big holes</label>
+            <label><input type="radio" name="q2" value="b" /> Holes are small compared to wavelength</label>
+            <label><input type="radio" name="q2" value="c" /> It is painted black</label>
+          </div>
+
+          <div class="q">
+            <div class="q-title">3) Gauss’s law connects electric flux to:</div>
+            <label><input type="radio" name="q3" value="a" /> Enclosed charge</label>
+            <label><input type="radio" name="q3" value="b" /> Temperature</label>
+            <label><input type="radio" name="q3" value="c" /> Mass</label>
+          </div>
+
+          <div class="q">
+            <div class="q-title">4) Which is a common real-life use of shielding?</div>
+            <label><input type="radio" name="q4" value="a" /> Making food spicy</label>
+            <label><input type="radio" name="q4" value="b" /> Protecting sensitive electronics from interference</label>
+            <label><input type="radio" name="q4" value="c" /> Increasing gravity</label>
+          </div>
+
+          <div class="q">
+            <div class="q-title">5) True or false: seams and gaps can reduce shielding effectiveness.</div>
+            <label><input type="radio" name="q5" value="a" /> True</label>
+            <label><input type="radio" name="q5" value="b" /> False</label>
+          </div>
+
+          <button type="submit" class="btn">Submit quiz</button>
+          <div id="quizOut" class="result">Score: —</div>
+        </form>
+
+
+      <section id="future" class="section">
+        <h2>Future tech</h2>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Smarter materials</h3>
+            <ul>
+              <li>Lightweight composites with built-in shielding layers.</li>
+              <li>Better protection without heavy metal parts.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Shielding for faster wireless</h3>
+            <ul>
+              <li>Higher frequencies (5G and beyond) need careful enclosure design.</li>
+              <li>More focus on seams, vents, and connector leakage.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>More precise “quiet zones”</h3>
+            <ul>
+              <li>Shielded rooms and enclosures for sensors and medical tools.</li>
+              <li>Cleaner data for science and healthcare.</li>
+            </ul>
+          </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
