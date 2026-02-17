@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faraday Cages - Math</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">Faraday Cages</div>
+      <div class="brand-sub">Electrostatic shielding &middot; Gauss's law &middot; EM waves</div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Concept</a>
+      <a href="visual.html">Visual</a>
+      <a class="active" href="math.html">Math</a>
+      <a href="myths.html">Myths</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>Math tools</h2>
+      <p>Use these quick calculations to support your explanation with numbers.</p>
+
+      <div class="grid3">
+        <div class="calc card">
+          <h3>1) Electric field (point charge)</h3>
+          <div class="muted">E = kQ / r^2</div>
+
+          <label>Charge Q (nC)</label>
+          <input id="qNc" type="number" value="25" />
+
+          <label>Distance r (cm)</label>
+          <input id="rCm" type="number" value="12" />
+
+          <button class="btn" id="calcEBtn">Compute</button>
+          <div class="result" id="eOut">Result: -</div>
+
+          <div class="mini">Uses k = 8.99 x 10^9 N*m^2/C^2.</div>
+        </div>
+
+        <div class="calc card">
+          <h3>2) Electric flux (Gauss's law)</h3>
+          <div class="muted">Phi = Qenc / eps0</div>
+
+          <label>Enclosed charge Q (nC)</label>
+          <input id="qEncNc" type="number" value="5" />
+
+          <button class="btn" id="calcFluxBtn">Compute</button>
+          <div class="result" id="fluxOut">Result: -</div>
+
+          <div class="mini">If Qenc = 0, then flux = 0.</div>
+        </div>
+
+        <div class="calc card">
+          <h3>3) Mesh rule (EM waves)</h3>
+          <div class="muted">Openings should be &lt;= lambda/20</div>
+
+          <label>Frequency f (MHz)</label>
+          <input id="freqMHz" type="number" value="900" />
+
+          <button class="btn" id="calcMeshBtn">Compute</button>
+          <div class="result" id="meshOut">Result: -</div>
+
+          <div class="mini">Uses c = 3.00 x 10^8 m/s and lambda = c/f.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
