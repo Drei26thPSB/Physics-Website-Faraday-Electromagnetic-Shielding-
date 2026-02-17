@@ -10,8 +10,8 @@ function fmtSI(value, unit) {
 
   const prefixes = [
     { p: "p", f: 1e-12 }, { p: "n", f: 1e-9 }, { p: "u", f: 1e-6 },
-    { p: "m", f: 1e-3 },  { p: "", f: 1 },     { p: "k", f: 1e3 },
-    { p: "M", f: 1e6 },   { p: "G", f: 1e9 },  { p: "T", f: 1e12 },
+    { p: "m", f: 1e-3 }, { p: "", f: 1 }, { p: "k", f: 1e3 },
+    { p: "M", f: 1e6 }, { p: "G", f: 1e9 }, { p: "T", f: 1e12 },
   ];
 
   let best = prefixes[4];
@@ -82,13 +82,17 @@ if (calcEBtn) {
     const qNc = Number(document.getElementById("qNc")?.value);
     const rCm = Number(document.getElementById("rCm")?.value);
     const eOut = document.getElementById("eOut");
-    if (!eOut) return;
+    const eSteps = document.getElementById("eSteps");
+    if (!eOut || !eSteps) return;
 
     const Q = qNc * 1e-9; // nC -> C
     const r = rCm * 1e-2; // cm -> m
     const rSafe = clamp(r, 1e-6, 1e6);
     const E = (k * Q) / (rSafe * rSafe);
+
     eOut.textContent = `Result: E = ${fmtSI(E, "N/C")}`;
+    eSteps.textContent = `Solution: E = kQ/r^2 = (8.99e9 x ${Q.toExponential(3)}) / (${rSafe.toExponential(3)})^2 = ${E.toExponential(3)} N/C`;
+    eSteps.classList.add("show");
   });
 }
 
@@ -98,11 +102,15 @@ if (calcFluxBtn) {
   calcFluxBtn.addEventListener("click", () => {
     const qEncNc = Number(document.getElementById("qEncNc")?.value);
     const fluxOut = document.getElementById("fluxOut");
-    if (!fluxOut) return;
+    const fluxSteps = document.getElementById("fluxSteps");
+    if (!fluxOut || !fluxSteps) return;
 
     const Qenc = qEncNc * 1e-9;
     const flux = Qenc / eps0;
+
     fluxOut.textContent = `Result: Phi = ${fmtSI(flux, "N*m^2/C")}`;
+    fluxSteps.textContent = `Solution: Phi = Qenc/eps0 = ${Qenc.toExponential(3)} / ${eps0.toExponential(3)} = ${flux.toExponential(3)} N*m^2/C`;
+    fluxSteps.classList.add("show");
   });
 }
 
@@ -112,12 +120,16 @@ if (calcMeshBtn) {
   calcMeshBtn.addEventListener("click", () => {
     const fMHz = Number(document.getElementById("freqMHz")?.value);
     const meshOut = document.getElementById("meshOut");
-    if (!meshOut) return;
+    const meshSteps = document.getElementById("meshSteps");
+    if (!meshOut || !meshSteps) return;
 
     const f = clamp(fMHz, 0.001, 1e6) * 1e6; // MHz -> Hz
     const lambda = c / f;
     const holeMax = lambda / 20;
+
     meshOut.textContent = `Result: lambda = ${fmtSI(lambda, "m")} | opening <= ${fmtSI(holeMax, "m")}`;
+    meshSteps.textContent = `Solution: f = ${f.toExponential(3)} Hz, lambda = c/f = ${c.toExponential(3)} / ${f.toExponential(3)} = ${lambda.toExponential(3)} m, max opening = lambda/20 = ${holeMax.toExponential(3)} m`;
+    meshSteps.classList.add("show");
   });
 }
 
@@ -125,6 +137,13 @@ if (calcMeshBtn) {
 const quizForm = document.getElementById("quizForm");
 const quizOut = document.getElementById("quizOut");
 const answers = { q1: "b", q2: "b", q3: "a", q4: "b", q5: "a" };
+const answerText = {
+  q1: { a: "Large and random", b: "Approximately zero", c: "Always the same as outside" },
+  q2: { a: "It has large openings", b: "Openings are small compared to wavelength", c: "It is painted dark" },
+  q3: { a: "Enclosed charge", b: "Temperature", c: "Mass" },
+  q4: { a: "Increasing gravity", b: "Reducing electromagnetic interference", c: "Making food spicy" },
+  q5: { a: "True", b: "False" },
+};
 
 if (quizForm && quizOut) {
   quizForm.addEventListener("submit", (e) => {
@@ -136,20 +155,37 @@ if (quizForm && quizOut) {
 
     for (const [q, correct] of Object.entries(answers)) {
       const picked = data.get(q);
+      const feedbackEl = document.getElementById(`${q}Feedback`);
+
       if (!picked) {
         missing++;
+        if (feedbackEl) {
+          feedbackEl.textContent = `No answer selected. Correct answer: ${answerText[q][correct]}.`;
+          feedbackEl.className = "q-feedback warn show";
+        }
         continue;
       }
-      if (picked === correct) score++;
+
+      if (picked === correct) {
+        score++;
+        if (feedbackEl) {
+          feedbackEl.textContent = `Correct: ${answerText[q][correct]}.`;
+          feedbackEl.className = "q-feedback ok show";
+        }
+      } else if (feedbackEl) {
+        feedbackEl.textContent = `Your answer: ${answerText[q][picked]}. Correct answer: ${answerText[q][correct]}.`;
+        feedbackEl.className = "q-feedback bad show";
+      }
     }
 
+    const total = Object.keys(answers).length;
+
     if (missing > 0) {
-      quizOut.textContent = `Score: incomplete (missing ${missing})`;
+      quizOut.textContent = `Score: ${score}/${total} (missing ${missing})`;
       quizOut.style.borderColor = "rgba(0, 0, 0, 0.12)";
       return;
     }
 
-    const total = Object.keys(answers).length;
     quizOut.textContent = `Score: ${score}/${total}`;
 
     if (score === total) quizOut.style.borderColor = "rgba(46, 229, 157, 0.6)";
